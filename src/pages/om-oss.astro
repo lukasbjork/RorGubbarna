@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CtaSection from '../components/CtaSection.astro';
+import RorLinje from '../components/RorLinje.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, type Crumb } from '../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Hem', url: '/' },
+  { name: 'Om oss', url: '/om-oss/' },
+];
+
+const schema = [breadcrumbSchema(crumbs)];
+
+/** [ÄNDRA: teamet — riktiga namn, roller och beskrivningar] */
+const team = [
+  {
+    initials: 'FE',
+    name: 'Förnamn Efternamn',
+    role: 'Grundare & rörmokare',
+    text: 'Startade firman och har handen på skiftnyckeln än. Gillar raka rör och raka besked.',
+  },
+  {
+    initials: 'FE',
+    name: 'Förnamn Efternamn',
+    role: 'VVS-montör',
+    text: 'Specialist på badrumsprojekt. Har aldrig mött en golvbrunn han inte kunnat tämja.',
+  },
+  {
+    initials: 'FE',
+    name: 'Förnamn Efternamn',
+    role: 'VVS-montör & servicetekniker',
+    text: 'Den som oftast rycker ut när det läcker. Snabb, lugn och omöjlig att stressa.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Om oss – gubbarna bakom rören | ${SITE.name}`}
+  description={`Lär känna ${SITE.name} – erfarna rörmokare i ${SITE.city} som hjälper villaägare, bostadsrättsföreningar och företag. Auktoriserade, försäkrade och raka besked.`}
+  {schema}
+>
+  <section class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    <Breadcrumbs {crumbs} />
+    <div class="mt-8 max-w-3xl">
+      <h1 class="font-display text-4xl font-bold text-antracit sm:text-5xl">
+        Gubbarna bakom rören
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-skiffer">
+        RörGubbarna är precis vad det låter som: ett gäng rörmokare som har
+        hållit på länge, kan sina rör och tycker att hantverk ska levereras med
+        både yrkesstolthet och ett leende.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-10 sm:px-8">
+    <div class="artikel max-w-3xl">
+      <h2>Vår historia</h2>
+      <p>
+        Firman startades av en rörmokare som tröttnat på branschens två diken:
+        de stora bolagen där kunden blir ett ordernummer, och lycksökarna som
+        lovar allt och lämnar läckande kopplingar efter sig. Tanken var enkel —
+        gör jobbet ordentligt, säg som det är och kom när du har lovat. Det
+        visade sig vara en ganska bra affärsidé. [ÄNDRA: firmans riktiga historia
+        och startår]
+      </p>
+      <p>
+        I dag hjälper vi villaägare, bostadsrättsföreningar och företag
+        i {SITE.city} med allt från blandarbyten till kompletta
+        badrumsinstallationer. Många av våra kunder har vi haft i åratal — och det
+        är så vi vill ha det. En rörmokare man litar på är som en bra tandläkare:
+        har man väl hittat en byter man inte i första taget.
+      </p>
+
+      <h2>Auktorisation och trygghet</h2>
+      <p>
+        Vi är ett auktoriserat VVS-företag och arbetar enligt branschreglerna
+        Säker Vatten [ÄNDRA: verifiera auktorisation]. Våra montörer är utbildade,
+        företaget är försäkrat och du får garanti och intyg på utfört arbete —
+        dokumentation som din hemförsäkring kan kräva och som höjer värdet på
+        bostaden den dag du säljer. Org.nr {SITE.orgNr} [ÄNDRA: org.nr].
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-10 sm:px-8" aria-labelledby="team-rubrik">
+    <h2 id="team-rubrik" class="font-display text-3xl font-bold text-antracit">
+      Teamet [ÄNDRA: teamet]
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      {team.map((person, index) => (
+        <article
+          class="rounded-2xl border border-dimma bg-white p-7 text-center shadow-mjuk"
+          data-reveal
+          style={`--reveal-delay: ${index * 100}ms`}
+        >
+          <span
+            class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-koppar bg-dimma font-display text-2xl font-bold text-djupvatten"
+            aria-hidden="true"
+          >
+            {person.initials}
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-antracit">{person.name}</h3>
+          <p class="mt-1 text-sm font-medium text-koppar-mork">{person.role}</p>
+          <p class="mt-3 text-sm leading-relaxed text-skiffer">{person.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <RorLinje class="pt-8" />
+
+  <section class="mx-auto max-w-content px-5 py-14 sm:px-8">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div class="artikel">
+        <h2 class="mt-0!">Därför väljer folk RörGubbarna</h2>
+        <p>
+          Det finns många rörmokare. Så här tänker vi för att vara värda att
+          väljas — och väljas igen.
+        </p>
+      </div>
+      <ul class="flanslista space-y-4 leading-relaxed text-skiffer">
+        <li>
+          <strong class="text-antracit">Raka besked.</strong> Kostar det, säger vi
+          det. Går det inte, säger vi det också — och föreslår något som går.
+        </li>
+        <li>
+          <strong class="text-antracit">Tider som håller.</strong> Vi kommer när vi
+          sagt att vi kommer. Händer något ringer vi innan du hunnit undra.
+        </li>
+        <li>
+          <strong class="text-antracit">Rent efter oss.</strong> Det enda som ska
+          synas efter besöket är att rören fungerar.
+        </li>
+        <li>
+          <strong class="text-antracit">Papper på allt.</strong> Offert innan,
+          intyg efter. Trygghet ska gå att visa upp, inte bara pratas om.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Låter vi som rätt gubbar för jobbet?"
+    text="Berätta vad du behöver hjälp med så återkommer vi med en kostnadsfri offert — oftast samma dag."
+  />
+</BaseLayout>

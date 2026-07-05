@@ -1,0 +1,49 @@
+---
+/**
+ * Brödsmulor — komplettera alltid med breadcrumbSchema() i sidans SeoHead.
+ */
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  crumbs: Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Brödsmulor" class="text-sm">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {crumbs.map((crumb, index) => {
+      const isLast = index === crumbs.length - 1;
+      return (
+        <li class="flex items-center gap-2">
+          {index > 0 && (
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-skiffer/60"
+            >
+              <path d="M9 6l6 6-6 6"></path>
+            </svg>
+          )}
+          {isLast ? (
+            <span aria-current="page" class="font-medium text-antracit">
+              {crumb.name}
+            </span>
+          ) : (
+            <a href={crumb.url} class="text-skiffer transition-colors hover:text-djupvatten">
+              {crumb.name}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ol>
+</nav>

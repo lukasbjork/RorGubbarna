@@ -1,0 +1,38 @@
+---
+/**
+ * "Så går det till" i tre steg — stegen binds ihop av Rörlinjen
+ * och numren sitter i flänsringar (kopparringar).
+ */
+const steps = [
+  {
+    title: 'Hör av dig',
+    text: 'Ring eller skicka en förfrågan — beskriv jobbet kort så återkommer vi snabbt. Inget är för litet eller för konstigt.',
+  },
+  {
+    title: 'Kostnadsfri offert',
+    text: 'Du får ett tydligt pris utan dolda tillägg. Privatkund? Vi räknar av ROT-avdraget direkt på offerten där det går.',
+  },
+  {
+    title: 'Vi gör jobbet',
+    text: 'Utbildade montörer utför arbetet fackmässigt — med garanti och intyg som du kan visa för försäkringsbolaget.',
+  },
+];
+---
+
+<ol class="relative grid gap-10 md:grid-cols-3 md:gap-8">
+  {/* Rörlinjen som binder ihop stegen (endast dekor) */}
+  <div
+    class="absolute top-7 right-[16%] left-[16%] hidden h-1 rounded-full bg-vattenbla/40 md:block"
+    aria-hidden="true"
+  >
+  </div>
+  {steps.map((step, index) => (
+    <li class="relative text-center" data-reveal style={`--reveal-delay: ${index * 120}ms`}>
+      <span class="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full border-4 border-koppar bg-benvit font-display text-xl font-bold text-antracit">
+        {index + 1}
+      </span>
+      <h3 class="mt-5 text-xl font-semibold text-antracit">{step.title}</h3>
+      <p class="mx-auto mt-2.5 max-w-xs leading-relaxed text-skiffer">{step.text}</p>
+    </li>
+  ))}
+</ol>

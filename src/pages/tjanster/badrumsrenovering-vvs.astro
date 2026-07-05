@@ -1,0 +1,80 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SITE } from '../../lib/site';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Tar ni hela badrumsrenoveringen eller bara VVS-delen?',
+    a: 'Vårt fokus är VVS — rördragning, golvbrunn, inkopplingar och allt annat som har med vatten att göra. Vi samarbetar gärna med din snickare och plattsättare, och kan rekommendera hantverkare vi litar på. [ÄNDRA: om totalentreprenad erbjuds]',
+  },
+  {
+    q: 'Måste vattnet stängas av för hela huset under arbetet?',
+    a: 'Oftast bara kortare stunder, och vi säger alltid till i god tid. I flerbostadshus samordnar vi avstängningen med styrelsen eller förvaltaren så att grannarna slipper överraskningar i duschen.',
+  },
+  {
+    q: 'Behöver golvbrunnen verkligen bytas?',
+    a: 'Om den är av äldre modell — ja, i praktiken alltid. Branschreglerna kräver att golvbrunnen uppfyller dagens standard när tätskiktet görs om, annars riskerar du både vattenskador och problem med försäkringen.',
+  },
+  {
+    q: 'Får jag dokumentation för försäkringsbolaget?',
+    a: 'Ja. Efter avslutat arbete får du intyg på att VVS-arbetet är fackmässigt utfört enligt branschreglerna — ett papper som är guld värt vid en eventuell skada och den dag du säljer bostaden.',
+  },
+];
+---
+
+<ServicePage
+  title={`VVS vid badrumsrenovering i ${SITE.city} | ${SITE.name}`}
+  description={`Renovera badrum eller kök? Vi tar hand om all VVS – rördragning, golvbrunn och inkoppling – enligt branschreglerna Säker Vatten. Kostnadsfri offert i ${SITE.city}.`}
+  name="VVS vid badrums- och köksrenovering"
+  intro={`Ett nytt badrum är bara så bra som rören bakom kaklet. Vi sköter VVS-delen av din renovering i ${SITE.city} — rätt utfört från golvbrunn till takdusch, med intyg som håller i trettio år.`}
+  slug="badrumsrenovering-vvs"
+  benefits={[
+    'VVS enligt branschreglerna Säker Vatten [ÄNDRA: verifiera auktorisation]',
+    'Smidig samordning med snickare, plattsättare och elektriker',
+    'Intyg på utfört arbete — krav från många försäkringsbolag',
+    'Hjälp att planera smart placering av dusch, WC och tvättställ',
+    'ROT-avdrag på arbetskostnaden för privatkunder',
+  ]}
+  benefitsTitle="Det här får du med oss"
+  {faqs}
+  related={['vvs-installationer', 'stopp-i-avloppet']}
+>
+  <h2>Rören avgör om renoveringen håller</h2>
+  <p>
+    Kakel och betongslipade ytor i all ära — det som avgör om badrummet håller i
+    trettio år eller blir en vattenskada om fem är det du inte ser: rördragningen,
+    golvbrunnen och tätskiktets anslutningar. Därför ska VVS-arbetet i
+    en <strong>badrumsrenovering</strong> alltid göras av ett auktoriserat VVS-företag
+    som följer branschreglerna Säker Vatten. Det är precis det vi gör, varje gång.
+  </p>
+
+  <h2>Det här gör vi i ditt projekt</h2>
+  <p>
+    Vi kommer in tidigt i planeringen och hjälper dig att placera dusch, WC,
+    tvättställ och tvättmaskin så att både vardagen och rören fungerar. Sedan
+    river vi ut gammal VVS, drar nya vatten- och avloppsledningar, sätter
+    golvbrunn enligt dagens standard och kopplar in allt när ytskikten är klara.
+    Renoverar du köket gör vi samma sak där — diskmaskin, blandare och avlopp
+    som sitter rätt från början. Behöver du bara byta enstaka produkter utan
+    renovering? Då är <a href="/tjanster/vvs-installationer/">VVS-installationer
+    och byten</a> rätt tjänst.
+  </p>
+
+  <h2>Villa, bostadsrätt eller hyresfastighet</h2>
+  <p>
+    I villor jobbar vi direkt mot dig som äger huset. I bostadsrätter hjälper vi
+    dig att hålla styrelsen informerad och samordnar vattenavstängningar så att
+    grannarna slipper kalla duschar. För föreningar och fastighetsägare som
+    renoverar flera badrum tar vi gärna ett samlat grepp — det blir både
+    billigare och smidigare än att handla upp ett badrum i taget.
+  </p>
+
+  <h2>Trygghet på papper, inte bara i snack</h2>
+  <p>
+    När vi är klara får du intyg på att VVS-arbetet är fackmässigt utfört. Det är
+    dokumentet ditt försäkringsbolag vill se om något händer — och ett starkt kort
+    vid en framtida försäljning. <a href="/kontakt/">Berätta om ditt projekt</a> så
+    återkommer vi med en kostnadsfri offert.
+  </p>
+</ServicePage>

@@ -1,0 +1,118 @@
+---
+import { NAV, SERVICES, SITE, serviceUrl } from '../lib/site';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="dark-yta bg-kol text-benvit">
+  {/* Rörlinjen som övergång in i footern */}
+  <svg
+    class="block w-full"
+    viewBox="0 0 1200 40"
+    preserveAspectRatio="none"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M0 20h340a14 14 0 0 0 14-14v0a14 14 0 0 1 14-14h0"
+      stroke="#35a7cf"
+      stroke-width="4"
+      opacity="0.35"
+    />
+    <path d="M0 20h380M420 20h780" stroke="#35a7cf" stroke-width="4" opacity="0.35" />
+    <circle cx="400" cy="20" r="7" stroke="#b06a3b" stroke-width="4" fill="#16191c" />
+  </svg>
+
+  <div class="mx-auto grid max-w-content gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE.name} – till startsidan`}>
+        <Logo variant="ljus" />
+        <span class="font-display text-xl font-bold text-benvit">
+          Rör<span class="text-vattenbla">Gubbarna</span>
+        </span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-benvit/70">
+        Erfarna rörmokare för privatpersoner, bostadsrättsföreningar och företag.
+        Trygga VVS-jobb med garanti och intyg — utan krångel.
+      </p>
+      <p class="mt-4 text-sm text-benvit/70">
+        Auktoriserat VVS-företag enligt branschreglerna Säker
+        Vatten <span class="text-benvit/50">[ÄNDRA: verifiera auktorisation]</span>
+      </p>
+    </div>
+
+    <nav aria-label="Tjänster i footern">
+      <h2 class="font-display text-sm font-semibold tracking-wide text-vattenbla uppercase">
+        Tjänster
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {SERVICES.map((service) => (
+          <li>
+            <a href={serviceUrl(service.slug)} class="text-benvit/85 transition-colors hover:text-vattenbla">
+              {service.name}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/tjanster/" class="text-benvit/85 transition-colors hover:text-vattenbla">
+            Alla tjänster
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Sidor i footern">
+      <h2 class="font-display text-sm font-semibold tracking-wide text-vattenbla uppercase">
+        Sidor
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        {NAV.filter((item) => item.href !== '/').map((item) => (
+          <li>
+            <a href={item.href} class="text-benvit/85 transition-colors hover:text-vattenbla">
+              {item.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/integritetspolicy/" class="text-benvit/85 transition-colors hover:text-vattenbla">
+            Integritetspolicy
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="font-display text-sm font-semibold tracking-wide text-vattenbla uppercase">
+        Kontakt
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-benvit/85">
+        <li>
+          <a href={`tel:${SITE.phoneHref}`} class="font-semibold text-benvit transition-colors hover:text-vattenbla">
+            {SITE.phone}
+          </a>
+          <span class="text-benvit/50"> [ÄNDRA: telefon]</span>
+        </li>
+        <li>
+          <a href={`mailto:${SITE.email}`} class="transition-colors hover:text-vattenbla">
+            {SITE.email}
+          </a>
+          <span class="text-benvit/50"> [ÄNDRA: e-post]</span>
+        </li>
+        <li>{SITE.openingHours} <span class="text-benvit/50">[ÄNDRA: öppettider]</span></li>
+        <li class="pt-2 text-benvit/70">
+          Vi jobbar i {SITE.areaServed.join(', ')}
+          <span class="text-benvit/50"> [ÄNDRA: orter]</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-benvit/10">
+    <div class="mx-auto flex max-w-content flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-benvit/50 sm:flex-row sm:px-8">
+      <p>© {year} {SITE.name} · Org.nr {SITE.orgNr} [ÄNDRA: org.nr]</p>
+      <p>Inga kakor, ingen spårning — bara rör.</p>
+    </div>
+  </div>
+</footer>

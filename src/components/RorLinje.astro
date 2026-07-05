@@ -1,0 +1,35 @@
+---
+/**
+ * Rörlinjen — sajtens signaturelement. En stiliserad rörledning med mjuka
+ * 90°-böjar och kopparflänsar som "fylls" när den scrollas in (ren dekor).
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['mx-auto max-w-content overflow-hidden px-5 sm:px-8', className]} aria-hidden="true">
+  <svg
+    class="mx-auto block h-10 w-full max-w-3xl"
+    viewBox="0 0 800 64"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      class="rorlinje-flode"
+      pathLength="1200"
+      d="M0 44h296a12 12 0 0 0 12-12 12 12 0 0 1 12-12h160a12 12 0 0 1 12 12 12 12 0 0 0 12 12h296"
+      stroke="#35a7cf"
+      stroke-width="4"
+    />
+    <circle cx="330" cy="20" r="6" stroke="#b06a3b" stroke-width="3.5" fill="#f7f6f3" />
+    <circle cx="470" cy="20" r="6" stroke="#b06a3b" stroke-width="3.5" fill="#f7f6f3" />
+    <path
+      d="M400 28c0 2.6-2.6 5.4-2.6 5.4S394.8 30.6 394.8 28a2.6 2.6 0 0 1 5.2 0z"
+      transform="translate(2.6 0)"
+      fill="#35a7cf"
+    />
+  </svg>
+</div>

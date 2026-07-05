@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, type Crumb } from '../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Hem', url: '/' },
+  { name: 'Kontakt', url: '/kontakt/' },
+];
+
+const schema = [breadcrumbSchema(crumbs)];
+
+/** Formuläret aktiveras när en riktig endpoint satts i src/lib/site.ts */
+const formActive = !SITE.formEndpoint.includes('DITT-FORMULAR-ID');
+---
+
+<BaseLayout
+  title={`Kontakt – begär en kostnadsfri offert | ${SITE.name}`}
+  description={`Begär en kostnadsfri offert av rörmokare i ${SITE.city} eller ring oss direkt. Beskriv VVS-jobbet så återkommer vi snabbt med ett tydligt pris – oftast samma dag.`}
+  {schema}
+>
+  <section class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    <Breadcrumbs {crumbs} />
+    <div class="mt-8 max-w-3xl">
+      <h1 class="font-display text-4xl font-bold text-antracit sm:text-5xl">
+        Kontakta oss — offerten är kostnadsfri
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-skiffer">
+        Beskriv jobbet så gott du kan (en bild säger mer än tusen kopplingar —
+        men text funkar fint) så återkommer vi snabbt med ett tydligt pris.
+        Brådskar det? Ring direkt.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-10 sm:px-8">
+    <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+      <div class="rounded-2xl border border-dimma bg-white p-7 shadow-mjuk sm:p-9">
+        <h2 class="text-2xl font-semibold text-antracit">Begär offert</h2>
+
+        {!formActive && (
+          <p class="mt-4 rounded-xl border border-koppar/40 bg-koppar/10 p-4 text-sm leading-relaxed text-koppar-mork">
+            <strong>Formuläret är inte aktivt än.</strong> [ÄNDRA: formulär-endpoint
+            — skapa ett gratis formulär på formspree.io och klistra in adressen i
+            <code>src/lib/site.ts</code>]. Ring eller mejla oss så länge!
+          </p>
+        )}
+
+        <form method="POST" action={SITE.formEndpoint} class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div class="flex flex-col gap-1.5">
+            <label for="namn" class="text-sm font-semibold text-antracit">Namn</label>
+            <input
+              type="text"
+              id="namn"
+              name="namn"
+              required
+              autocomplete="name"
+              class="rounded-xl border border-dimma bg-benvit px-4 py-3 text-ink placeholder:text-skiffer/60"
+              placeholder="För- och efternamn"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="telefon" class="text-sm font-semibold text-antracit">Telefon</label>
+            <input
+              type="tel"
+              id="telefon"
+              name="telefon"
+              required
+              autocomplete="tel"
+              class="rounded-xl border border-dimma bg-benvit px-4 py-3 text-ink placeholder:text-skiffer/60"
+              placeholder="Så vi kan ringa upp"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="epost" class="text-sm font-semibold text-antracit">E-post</label>
+            <input
+              type="email"
+              id="epost"
+              name="epost"
+              required
+              autocomplete="email"
+              class="rounded-xl border border-dimma bg-benvit px-4 py-3 text-ink placeholder:text-skiffer/60"
+              placeholder="din@epost.se"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="ort" class="text-sm font-semibold text-antracit">Ort eller adress</label>
+            <input
+              type="text"
+              id="ort"
+              name="ort"
+              required
+              autocomplete="street-address"
+              class="rounded-xl border border-dimma bg-benvit px-4 py-3 text-ink placeholder:text-skiffer/60"
+              placeholder="Var finns jobbet?"
+            />
+          </div>
+          <div class="flex flex-col gap-1.5 sm:col-span-2">
+            <label for="beskrivning" class="text-sm font-semibold text-antracit">Beskriv jobbet</label>
+            <textarea
+              id="beskrivning"
+              name="beskrivning"
+              required
+              rows="5"
+              class="rounded-xl border border-dimma bg-benvit px-4 py-3 text-ink placeholder:text-skiffer/60"
+              placeholder="Vad har hänt, eller vad vill du få gjort? Ju mer du berättar, desto träffsäkrare offert."></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <button
+              type="submit"
+              disabled={!formActive}
+              class="w-full rounded-full bg-djupvatten px-7 py-3.5 font-semibold text-white shadow-mjuk transition-colors hover:bg-djupvatten-mork disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            >
+              Skicka förfrågan
+            </button>
+            <p class="mt-4 text-xs leading-relaxed text-skiffer">
+              När du skickar formuläret behandlar vi dina uppgifter för att kunna
+              svara på din förfrågan och lämna offert — inget annat. Läs mer
+              i vår <a href="/integritetspolicy/" class="font-semibold text-djupvatten underline underline-offset-2">integritetspolicy</a>.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="space-y-6">
+        <div class="dark-yta rounded-2xl bg-antracit p-7 shadow-mjuk">
+          <h2 class="text-lg font-semibold text-benvit">Ring oss direkt</h2>
+          <p class="mt-2 text-sm leading-relaxed text-benvit/75">
+            Snabbast vid akuta problem — som en vattenläcka som inte kan vänta.
+          </p>
+          <a
+            href={`tel:${SITE.phoneHref}`}
+            class="mt-4 inline-flex items-center gap-2 rounded-full bg-vattenbla px-6 py-3 font-semibold text-kol transition-colors hover:bg-benvit"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            {SITE.phone}
+          </a>
+          <p class="mt-3 text-xs text-benvit/50">[ÄNDRA: telefon]</p>
+        </div>
+
+        <div class="rounded-2xl border border-dimma bg-white p-7 shadow-mjuk">
+          <h2 class="text-lg font-semibold text-antracit">Mejla oss</h2>
+          <p class="mt-2 text-sm leading-relaxed text-skiffer">
+            Perfekt för förfrågningar med bilder eller ritningar.
+          </p>
+          <a
+            href={`mailto:${SITE.email}`}
+            class="mt-3 inline-block font-semibold text-djupvatten underline decoration-vattenbla underline-offset-4"
+          >
+            {SITE.email}
+          </a>
+          <p class="mt-2 text-xs text-skiffer/70">[ÄNDRA: e-post]</p>
+        </div>
+
+        <div class="rounded-2xl border border-dimma bg-white p-7 shadow-mjuk">
+          <h2 class="text-lg font-semibold text-antracit">Öppettider</h2>
+          <p class="mt-2 text-sm leading-relaxed text-skiffer">
+            {SITE.openingHours} [ÄNDRA: öppettider]
+          </p>
+          <h3 class="mt-5 text-sm font-semibold text-antracit">Vi jobbar i</h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-skiffer">
+            {SITE.areaServed.join(', ')} [ÄNDRA: orter]
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

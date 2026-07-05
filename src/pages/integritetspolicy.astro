@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../lib/site';
+import { breadcrumbSchema, type Crumb } from '../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Hem', url: '/' },
+  { name: 'Integritetspolicy', url: '/integritetspolicy/' },
+];
+
+const schema = [breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout
+  title={`Integritetspolicy | ${SITE.name}`}
+  description={`Så hanterar ${SITE.name} dina personuppgifter när du kontaktar oss eller begär offert. Inga kakor och ingen spårning – bara det som krävs för att hjälpa dig.`}
+  {schema}
+>
+  <section class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    <Breadcrumbs {crumbs} />
+    <div class="mt-8 max-w-3xl">
+      <h1 class="font-display text-4xl font-bold text-antracit sm:text-5xl">
+        Integritetspolicy
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-skiffer">
+        Kort version: vi samlar bara in det vi behöver för att kunna hjälpa dig,
+        vi säljer aldrig dina uppgifter och den här webbplatsen använder inga
+        kakor. Här är den längre versionen.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-10 sm:px-8">
+    <div class="artikel max-w-3xl">
+      <p>
+        <em>
+          Senast uppdaterad: [ÄNDRA: datum]. Denna policy är ett utkast och bör
+          granskas juridiskt innan lansering.
+        </em>
+      </p>
+
+      <h2>1. Personuppgiftsansvarig</h2>
+      <p>
+        {SITE.name}, org.nr {SITE.orgNr} [ÄNDRA: org.nr], är
+        personuppgiftsansvarig för behandlingen av dina personuppgifter enligt
+        denna policy. Du når oss på {SITE.email} [ÄNDRA: e-post]
+        eller {SITE.phone} [ÄNDRA: telefon].
+      </p>
+
+      <h2>2. Vilka uppgifter vi samlar in</h2>
+      <p>
+        Vi samlar in de uppgifter du själv lämnar när du kontaktar oss via
+        offertformuläret, e-post eller telefon: namn, telefonnummer, e-postadress,
+        ort eller adress där arbetet ska utföras samt din beskrivning av jobbet.
+        Blir du kund tillkommer de uppgifter som krävs för avtal, fakturering och
+        eventuellt ROT-avdrag (till exempel personnummer och fastighetsbeteckning,
+        som Skatteverket kräver för ROT-ansökan).
+      </p>
+
+      <h2>3. Varför vi behandlar uppgifterna</h2>
+      <p>
+        Vi behandlar dina uppgifter för att svara på din förfrågan och lämna
+        offert (berättigat intresse), för att fullgöra avtal när du anlitar oss
+        (avtal), för att administrera ROT-avdrag och bokföring (rättslig
+        förpliktelse) samt för att kunna ge garanti på utfört arbete. Vi använder
+        inte dina uppgifter för marknadsföring utan ditt samtycke, och vi säljer
+        dem aldrig vidare.
+      </p>
+
+      <h2>4. Hur länge vi sparar uppgifterna</h2>
+      <p>
+        Offertförfrågningar som inte leder till uppdrag raderas normalt inom
+        tolv månader. Uppgifter kopplade till utförda arbeten sparas så länge
+        garantin gäller, och underlag som omfattas av bokföringslagen sparas i
+        sju år.
+      </p>
+
+      <h2>5. Vilka som kan ta del av uppgifterna</h2>
+      <p>
+        Dina uppgifter hanteras av oss och av de leverantörer som behövs för att
+        driva verksamheten — till exempel leverantören av vårt
+        kontaktformulär [ÄNDRA: formulärleverantör, t.ex. Formspree], vår
+        e-postleverantör och vårt bokföringssystem. Vid ROT-avdrag delas
+        nödvändiga uppgifter med Skatteverket. Vi ingår personuppgiftsbiträdesavtal
+        med leverantörer där det krävs.
+      </p>
+
+      <h2>6. Inga kakor eller spårning</h2>
+      <p>
+        Den här webbplatsen använder inga kakor (cookies) och innehåller inga
+        spårnings- eller analysskript. Därför behövs ingen kakbanner — och ditt
+        besök lämnar inga spår hos oss.
+      </p>
+
+      <h2>7. Dina rättigheter</h2>
+      <p>
+        Du har rätt att begära tillgång till, rättelse av eller radering av dina
+        personuppgifter, rätt att invända mot eller begära begränsning av
+        behandlingen samt rätt till dataportabilitet. Kontakta oss
+        på {SITE.email} så hjälper vi dig. Är du missnöjd med hur vi hanterar dina
+        uppgifter har du rätt att lämna klagomål till Integritetsskyddsmyndigheten
+        (IMY).
+      </p>
+
+      <h2>8. Ändringar i policyn</h2>
+      <p>
+        Om vi ändrar denna policy publiceras den uppdaterade versionen här med
+        nytt datum. Större förändringar informerar vi om i samband med att du
+        kontaktar oss.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

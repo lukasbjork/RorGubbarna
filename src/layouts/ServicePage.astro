@@ -1,0 +1,140 @@
+---
+/**
+ * Delad mall för tjänstesidorna: breadcrumbs (+ BreadcrumbList-schema),
+ * unik H1, brödtext via slot, fördelar, ROT-notis, FAQ (+ FAQPage-schema),
+ * relaterade tjänster och CTA.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import RorLinje from '../components/RorLinje.astro';
+import { breadcrumbSchema, faqSchema, type Crumb, type FaqItem } from '../lib/schema';
+import { SERVICES, serviceUrl } from '../lib/site';
+
+interface Props {
+  /** Unik <title> (max ~60 tecken) */
+  title: string;
+  /** Unik meta description (140–160 tecken) */
+  description: string;
+  /** Sidans H1 */
+  name: string;
+  /** Ingress under H1 */
+  intro: string;
+  /** Slug för denna tjänst — används för breadcrumbs och relaterade tjänster */
+  slug: string;
+  /** Konkreta fördelar i punktform */
+  benefits: string[];
+  benefitsTitle?: string;
+  faqs: FaqItem[];
+  /** Slugs till relaterade tjänster */
+  related: string[];
+  /** Visa ROT-notisen (relevant för privatkunder) */
+  showRot?: boolean;
+}
+
+const {
+  title,
+  description,
+  name,
+  intro,
+  slug,
+  benefits,
+  benefitsTitle = 'Därför löser vi det här bra',
+  faqs,
+  related,
+  showRot = true,
+} = Astro.props;
+
+const crumbs: Crumb[] = [
+  { name: 'Hem', url: '/' },
+  { name: 'Tjänster', url: '/tjanster/' },
+  { name, url: serviceUrl(slug) },
+];
+
+const relatedServices = SERVICES.filter((service) => related.includes(service.slug));
+
+const schema = [breadcrumbSchema(crumbs), faqSchema(faqs)];
+---
+
+<BaseLayout {title} {description} {schema}>
+  <section class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    <Breadcrumbs {crumbs} />
+    <div class="mt-8 max-w-3xl">
+      <h1 class="font-display text-4xl font-bold text-antracit sm:text-5xl">{name}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-skiffer">{intro}</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-[1fr_24rem]">
+      <article class="artikel max-w-3xl">
+        <slot />
+
+        {showRot && (
+          <aside class="mt-10 rounded-2xl border border-koppar/30 bg-koppar/5 p-6">
+            <h2 class="mt-0! text-lg! font-semibold text-koppar-mork">
+              Glöm inte ROT-avdraget
+            </h2>
+            <p class="mt-2! text-[0.95rem]!">
+              Som privatkund kan du ofta använda ROT-avdrag på arbetskostnaden när vi jobbar
+              hemma hos dig — vi sköter administrationen och drar av det direkt på fakturan.
+              Aktuella regler, procentsatser och maxbelopp hittar du hos{' '}
+              <a href="https://www.skatteverket.se" rel="noopener">Skatteverket</a>.
+            </p>
+          </aside>
+        )}
+      </article>
+
+      <aside class="space-y-6 lg:pt-2">
+        <div class="rounded-2xl border border-dimma bg-white p-7 shadow-mjuk">
+          <h2 class="text-lg font-semibold text-antracit">{benefitsTitle}</h2>
+          <ul class="flanslista mt-4 space-y-3 text-[0.95rem] leading-relaxed text-skiffer">
+            {benefits.map((benefit) => (
+              <li>{benefit}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="dark-yta rounded-2xl bg-antracit p-7 text-center shadow-mjuk">
+          <p class="font-display text-xl font-bold text-benvit">Vill du ha ett pris?</p>
+          <p class="mt-2 text-sm leading-relaxed text-benvit/75">
+            Beskriv jobbet så får du en kostnadsfri offert — oftast samma dag.
+          </p>
+          <a
+            href="/kontakt/"
+            class="mt-5 inline-block rounded-full bg-vattenbla px-6 py-3 font-semibold text-kol transition-colors hover:bg-benvit"
+          >
+            Begär offert
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <RorLinje class="pt-16" />
+
+  <section class="mx-auto max-w-content px-5 py-14 sm:px-8" aria-labelledby="faq-rubrik">
+    <h2 id="faq-rubrik" class="font-display text-3xl font-bold text-antracit">
+      Vanliga frågor
+    </h2>
+    <div class="mt-8 max-w-3xl">
+      <Faq {faqs} />
+    </div>
+  </section>
+
+  {relatedServices.length > 0 && (
+    <section class="mx-auto max-w-content px-5 pb-16 sm:px-8" aria-labelledby="relaterat-rubrik">
+      <h2 id="relaterat-rubrik" class="font-display text-3xl font-bold text-antracit">
+        Fler sätt vi kan hjälpa till
+      </h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        {relatedServices.map((service, index) => (
+          <ServiceCard {service} revealDelay={index * 100} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaSection />
+</BaseLayout>

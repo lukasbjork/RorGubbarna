@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/* Självhostade typsnitt (fontsource, font-display: swap, unicode-range per subset) */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
+
+/*
+  Design-tokens — koncept "Rörlinjen"
+  Antracit/kolgrå bas mot benvita ytor, djup vattenblå för text/knappar,
+  klar vattenblå som dekoraccent och koppar som hantverksdetalj (rörskarvar).
+  Signaturelementet är Rörlinjen: en stiliserad rörledning som löper genom sidan.
+*/
+@theme {
+  /* Färger */
+  --color-benvit: #f7f6f3;
+  --color-antracit: #22272b;
+  --color-kol: #16191c;
+  --color-djupvatten: #0c5570;
+  --color-djupvatten-mork: #083e52;
+  --color-vattenbla: #35a7cf;
+  --color-dimma: #e6eff3;
+  --color-koppar: #b06a3b;
+  --color-koppar-mork: #7d4a26;
+  --color-ink: #22272b;
+  --color-skiffer: #4f5d66;
+
+  /* Typografi */
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Black', system-ui, sans-serif;
+  --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Innehållsbredd: max ~1150 px */
+  --container-content: 71.875rem;
+
+  /* Skuggor — mjuka, vattenblå-tonade */
+  --shadow-mjuk: 0 1px 2px rgb(12 85 112 / 0.05), 0 8px 24px -8px rgb(12 85 112 / 0.12);
+  --shadow-lyft: 0 2px 4px rgb(12 85 112 / 0.06), 0 18px 44px -14px rgb(12 85 112 / 0.22);
+
+  /* Sektionsrytm */
+  --spacing-section: clamp(4.5rem, 9vw, 7rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-benvit);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-vattenbla);
+    color: var(--color-kol);
+  }
+
+  /* Synliga fokusmarkeringar (WCAG 2.1 AA) */
+  :focus-visible {
+    outline: 3px solid var(--color-djupvatten);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Mörka ytor behöver ljus fokusring */
+  .dark-yta :focus-visible {
+    outline-color: var(--color-vattenbla);
+  }
+
+  /* Nativ FAQ-accordion: göm default-markören */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  /* Skip-länk: dold tills den fokuseras */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    border-radius: 0.5rem;
+    background-color: var(--color-djupvatten);
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    color: #fff;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus-visible {
+    top: 1rem;
+  }
+
+  /*
+    Flänslista — listmarkör formad som ett rör i genomskärning
+    (koppar-ring), del av signaturkonceptet Rörlinjen.
+  */
+  .flanslista li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .flanslista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3em;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 3px solid var(--color-koppar);
+    border-radius: 9999px;
+  }
+
+  /* Löpande artikeltext på tjänstesidor och informationssidor */
+  .artikel h2 {
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-antracit);
+  }
+  .artikel h3 {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-antracit);
+  }
+  .artikel p {
+    margin-top: 1rem;
+    line-height: 1.75;
+    color: var(--color-skiffer);
+  }
+  .artikel a {
+    font-weight: 600;
+    color: var(--color-djupvatten);
+    text-decoration: underline;
+    text-decoration-color: var(--color-vattenbla);
+    text-underline-offset: 3px;
+  }
+  .artikel a:hover {
+    color: var(--color-djupvatten-mork);
+  }
+  .artikel ul {
+    margin-top: 1rem;
+  }
+  .artikel ul li {
+    margin-top: 0.5rem;
+    line-height: 1.65;
+    color: var(--color-skiffer);
+  }
+}
+
+/*
+  Scrollanimationer (fade/slide).
+  Aktiveras bara när JS finns (html.js) och användaren inte bett om reducerad rörelse
+  — utan JS eller med prefers-reduced-motion är allt innehåll direkt synligt.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity 0.7s ease,
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* Rörlinjen "fylls" med vatten när den scrollas in */
+  html.js .rorlinje-flode {
+    stroke-dashoffset: var(--rorlinje-langd, 1200);
+    stroke-dasharray: var(--rorlinje-langd, 1200);
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  html.js .rorlinje-flode.is-visible {
+    stroke-dashoffset: 0;
+  }
+}

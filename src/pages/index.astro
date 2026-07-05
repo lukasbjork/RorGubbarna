@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroIllustration from '../components/HeroIllustration.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Steps from '../components/Steps.astro';
+import TrustBadges from '../components/TrustBadges.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import RorLinje from '../components/RorLinje.astro';
+import { SERVICES, SITE } from '../lib/site';
+import { faqSchema, plumberSchema, type FaqItem } from '../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Är ni auktoriserade enligt Säker Vatten?',
+    a: 'Ja — vi är ett auktoriserat VVS-företag och arbetar enligt branschreglerna Säker Vatten. Det betyder bland annat att jobbet utförs av utbildade montörer och att du får intyg efter utfört arbete. [ÄNDRA: verifiera auktorisation]',
+  },
+  {
+    q: 'Hur fungerar ROT-avdraget?',
+    a: 'Som privatkund kan du ofta använda ROT-avdrag på arbetskostnaden när vi arbetar i din bostad. Vi sköter administrationen och drar av beloppet direkt på fakturan. Aktuella regler, procentsatser och maxbelopp hittar du hos Skatteverket.',
+  },
+  {
+    q: 'Vad kostar en rörmokare?',
+    a: 'Det ärliga svaret: det beror på jobbet. Därför får du alltid en kostnadsfri offert med tydligt pris innan vi börjar — inga dolda tillägg och inga överraskningar på fakturan. [ÄNDRA: prismodell, t.ex. timpris eller fast pris]',
+  },
+  {
+    q: 'Har ni jour vid akuta vattenläckor?',
+    a: `Ja, vid akuta vattenläckor gör vi allt för att komma snabbt — ring oss direkt på ${SITE.phone}. Medan du väntar: stäng huvudkranen, så begränsar du skadan. [ÄNDRA: om jour erbjuds och på vilka tider]`,
+  },
+  {
+    q: 'Får jag intyg efter utfört arbete?',
+    a: 'Ja, alltid. Efter avslutat arbete får du intyg på det vi har gjort — viktigt för hemförsäkringen och guld värt den dag du säljer bostaden.',
+  },
+  {
+    q: 'Vilka områden jobbar ni i?',
+    a: `Vi utgår från ${SITE.city} och jobbar i ${SITE.areaServed.join(', ')}. Osäker på om vi täcker din adress? Ring så löser vi det. [ÄNDRA: orter]`,
+  },
+];
+
+const schema = [plumberSchema(), faqSchema(faqs)];
+---
+
+<BaseLayout
+  title={`Rörmokare ${SITE.city} – trygga VVS-jobb | ${SITE.name}`}
+  description={`Erfarna rörmokare i ${SITE.city} för allt inom VVS – installationer, badrum, stopp i avloppet och vattenläckor. Kostnadsfri offert, garanti och intyg på jobbet.`}
+  {schema}
+>
+  {/* Hero */}
+  <section class="dark-yta bg-kol">
+    <div class="mx-auto grid max-w-content items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-vattenbla/30 bg-vattenbla/10 px-4 py-1.5 text-sm font-medium text-vattenbla">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l8 3v6c0 5.25-3.4 9.74-8 11-4.6-1.26-8-5.75-8-11V5z" />
+          </svg>
+          Auktoriserat VVS-företag – Säker Vatten [ÄNDRA: verifiera]
+        </p>
+        <h1 class="mt-6 font-display text-4xl leading-tight font-bold text-benvit sm:text-5xl lg:text-[3.4rem]">
+          Trygga VVS-jobb av erfarna rörmokare i {SITE.city}
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-benvit/80">
+          Byta blandare, renovera badrummet eller stopp i avloppet? Vi kommer när vi
+          har sagt, gör jobbet ordentligt och lämnar garanti och intyg när vi går.
+          Inga överraskningar — bara rör som fungerar.
+        </p>
+        <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <a
+            href="/kontakt/"
+            class="rounded-full bg-vattenbla px-7 py-3.5 text-center font-semibold text-kol shadow-mjuk transition-colors hover:bg-benvit"
+          >
+            Få en kostnadsfri offert
+          </a>
+          <a
+            href={`tel:${SITE.phoneHref}`}
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-benvit/30 px-7 py-3.5 font-semibold text-benvit transition-colors hover:border-vattenbla hover:text-vattenbla"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            Ring {SITE.phone}
+          </a>
+        </div>
+        <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-benvit/70">
+          <li class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-vattenbla" aria-hidden="true"></span>
+            Kostnadsfri offert
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-vattenbla" aria-hidden="true"></span>
+            Garanti &amp; intyg på jobbet
+          </li>
+          <li class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-vattenbla" aria-hidden="true"></span>
+            ROT-avdrag för privatkunder
+          </li>
+        </ul>
+      </div>
+      <div class="hidden justify-center lg:flex" data-reveal>
+        <HeroIllustration />
+      </div>
+    </div>
+  </section>
+
+  {/* Tjänster */}
+  <section class="mx-auto max-w-content px-5 py-(--spacing-section) sm:px-8" aria-labelledby="tjanster-rubrik">
+    <div class="max-w-2xl" data-reveal>
+      <h2 id="tjanster-rubrik" class="font-display text-3xl font-bold text-antracit sm:text-4xl">
+        Vad behöver du hjälp med?
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-skiffer">
+        Från droppande kranar till kompletta badrumsprojekt — våra rörmokare
+        i {SITE.city} tar hand om hela kedjan, stort som smått.
+      </p>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {SERVICES.map((service, index) => (
+        <ServiceCard {service} revealDelay={index * 100} />
+      ))}
+    </div>
+  </section>
+
+  <RorLinje />
+
+  {/* Så går det till */}
+  <section class="mx-auto max-w-content px-5 py-(--spacing-section) sm:px-8" aria-labelledby="sa-gar-det-till-rubrik">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <h2 id="sa-gar-det-till-rubrik" class="font-display text-3xl font-bold text-antracit sm:text-4xl">
+        Så går det till
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-skiffer">
+        Tre steg. Inga konstigheter. Det ska vara enkelt att anlita en rörmokare.
+      </p>
+    </div>
+    <div class="mt-12">
+      <Steps />
+    </div>
+  </section>
+
+  {/* Förtroendesignaler */}
+  <section class="bg-dimma/60 py-(--spacing-section)" aria-labelledby="trygghet-rubrik">
+    <div class="mx-auto max-w-content px-5 sm:px-8">
+      <div class="max-w-2xl" data-reveal>
+        <h2 id="trygghet-rubrik" class="font-display text-3xl font-bold text-antracit sm:text-4xl">
+          Därför kan du känna dig trygg
+        </h2>
+        <p class="mt-4 text-lg leading-relaxed text-skiffer">
+          VVS handlar om vatten i hus — där finns inget utrymme för slarv. Så här
+          ser vi till att det blir rätt.
+        </p>
+      </div>
+      <div class="mt-10">
+        <TrustBadges />
+      </div>
+    </div>
+  </section>
+
+  {/* Omdömen */}
+  <section class="mx-auto max-w-content px-5 py-(--spacing-section) sm:px-8" aria-labelledby="omdomen-rubrik">
+    <div class="max-w-2xl" data-reveal>
+      <h2 id="omdomen-rubrik" class="font-display text-3xl font-bold text-antracit sm:text-4xl">
+        Vad kunderna säger
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-skiffer">
+        Nöjda kunder är den bästa referensen en hantverkare kan ha.
+        [ÄNDRA: riktiga recensioner nedan]
+      </p>
+    </div>
+    <div class="mt-10">
+      <Testimonials />
+    </div>
+  </section>
+
+  {/* Verksamhetsområde */}
+  <section class="dark-yta bg-antracit py-(--spacing-section)" aria-labelledby="omrade-rubrik">
+    <div class="mx-auto max-w-content px-5 sm:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div data-reveal>
+          <h2 id="omrade-rubrik" class="font-display text-3xl font-bold text-benvit sm:text-4xl">
+            Rörmokare nära dig
+          </h2>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-benvit/80">
+            Vi utgår från {SITE.city} och hjälper villaägare, bostadsrättsföreningar
+            och företag i hela området. Kort startsträcka betyder att vi ofta kan
+            vara på plats snabbare än du tror.
+          </p>
+        </div>
+        <ul class="flex flex-wrap gap-3" data-reveal style="--reveal-delay: 120ms">
+          {SITE.areaServed.map((ort) => (
+            <li class="rounded-full border border-vattenbla/30 bg-vattenbla/10 px-5 py-2 font-medium text-benvit">
+              {ort}
+            </li>
+          ))}
+          <li class="rounded-full border border-benvit/15 px-5 py-2 text-benvit/60">
+            [ÄNDRA: orter]
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQ */}
+  <section class="mx-auto max-w-content px-5 py-(--spacing-section) sm:px-8" aria-labelledby="faq-rubrik">
+    <div class="grid gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div data-reveal>
+        <h2 id="faq-rubrik" class="font-display text-3xl font-bold text-antracit sm:text-4xl">
+          Vanliga frågor
+        </h2>
+        <p class="mt-4 leading-relaxed text-skiffer">
+          Här är svaren på det folk oftast undrar. Hittar du inte din
+          fråga? <a href="/kontakt/" class="font-semibold text-djupvatten underline decoration-vattenbla underline-offset-4">Hör av dig</a> — vi bits inte.
+        </p>
+      </div>
+      <div data-reveal style="--reveal-delay: 120ms">
+        <Faq {faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>

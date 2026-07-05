@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import RorLinje from '../../components/RorLinje.astro';
+import { SERVICES, SITE } from '../../lib/site';
+import { breadcrumbSchema, type Crumb } from '../../lib/schema';
+
+const crumbs: Crumb[] = [
+  { name: 'Hem', url: '/' },
+  { name: 'Tjänster', url: '/tjanster/' },
+];
+
+const schema = [breadcrumbSchema(crumbs)];
+---
+
+<BaseLayout
+  title={`VVS-tjänster i ${SITE.city} – allt inom rör | ${SITE.name}`}
+  description={`Se allt vår VVS-firma i ${SITE.city} hjälper till med: installationer och byten, VVS vid badrumsrenovering, avloppsrensning samt rörservice och felsökning.`}
+  {schema}
+>
+  <section class="mx-auto max-w-content px-5 pt-10 pb-4 sm:px-8">
+    <Breadcrumbs {crumbs} />
+    <div class="mt-8 max-w-3xl">
+      <h1 class="font-display text-4xl font-bold text-antracit sm:text-5xl">
+        VVS-tjänster i {SITE.city}
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-skiffer">
+        Här är det vi gör om dagarna — och har gjort i många år. Oavsett om du är
+        villaägare, sitter i styrelsen för en bostadsrättsförening eller driver
+        företag får du samma sak av oss: rak kommunikation, fackmässigt utfört
+        arbete och intyg på jobbet när vi är klara.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-5 py-12 sm:px-8">
+    <div class="grid gap-6 sm:grid-cols-2">
+      {SERVICES.map((service, index) => (
+        <ServiceCard {service} revealDelay={index * 100} />
+      ))}
+    </div>
+  </section>
+
+  <RorLinje />
+
+  <section class="mx-auto max-w-content px-5 py-14 sm:px-8">
+    <div class="artikel max-w-3xl">
+      <h2>Hittar du inte det du söker?</h2>
+      <p>
+        Listan ovan täcker det vanligaste, men rör har en förmåga att hitta på egna
+        äventyr. Konstiga ljud i ledningarna, dålig lukt från golvbrunnen, radiatorer
+        som inte blir varma eller en vattenmätare som snurrar fast allt är
+        avstängt — <a href="/kontakt/">beskriv problemet för oss</a> så säger vi ärligt om vi
+        kan hjälpa till, eller pekar dig åt rätt håll om jobbet kräver en annan
+        specialist.
+      </p>
+      <p>
+        Privatkund? Kom ihåg att ROT-avdraget ofta gäller på arbetskostnaden när vi
+        jobbar hemma hos dig — aktuella regler finns
+        hos <a href="https://www.skatteverket.se" rel="noopener">Skatteverket</a>.
+        Vi sköter administrationen.
+      </p>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Osäker på vad jobbet kräver?"
+    text="Skicka några rader om vad som hänt så återkommer vi med en kostnadsfri bedömning och offert. Du förbinder dig inte till någonting."
+  />
+</BaseLayout>

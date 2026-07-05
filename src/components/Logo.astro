@@ -1,0 +1,32 @@
+---
+/**
+ * Logomärke: en rörböj med kopparflänsar och en vattendroppe.
+ * `variant="ljus"` används på mörka ytor (footer).
+ */
+interface Props {
+  variant?: 'mork' | 'ljus';
+}
+
+const { variant = 'mork' } = Astro.props;
+
+const ror = variant === 'ljus' ? '#35a7cf' : '#0c5570';
+const flans = '#b06a3b';
+const droppe = '#35a7cf';
+---
+
+<svg
+  width="30"
+  height="30"
+  viewBox="0 0 32 32"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  {/* Rörböjen */}
+  <path d="M11 3v10a8 8 0 0 0 8 8h10" stroke={ror} stroke-width="6" />
+  {/* Kopparflänsar vid rörändarna */}
+  <path d="M6.5 6h9" stroke={flans} stroke-width="2.5" stroke-linecap="round" />
+  <path d="M26 16.5v9" stroke={flans} stroke-width="2.5" stroke-linecap="round" />
+  {/* Droppen — glimten i ögat */}
+  <circle cx="11" cy="26.5" r="2.6" fill={droppe} />
+</svg>

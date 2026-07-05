@@ -1,0 +1,60 @@
+---
+/**
+ * Avslutande CTA-band — offertknapp + klickbart telefonnummer på mörk yta.
+ */
+import { SITE } from '../lib/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Dags att ringa in gubbarna?',
+  text = `Beskriv jobbet så återkommer vi med en kostnadsfri offert — oftast samma dag. Eller ring direkt om det brådskar.`,
+} = Astro.props;
+---
+
+<section class="mx-auto max-w-content px-5 pb-(--spacing-section) sm:px-8">
+  <div
+    class="dark-yta relative overflow-hidden rounded-3xl bg-antracit px-7 py-12 text-center shadow-lyft sm:px-12 sm:py-16"
+    data-reveal
+  >
+    {/* Rörlinjen i bakgrunden */}
+    <svg
+      class="pointer-events-none absolute inset-x-0 top-6 w-full"
+      viewBox="0 0 1200 60"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 30h430a14 14 0 0 0 14-14 14 14 0 0 1 14-14h284a14 14 0 0 1 14 14 14 14 0 0 0 14 14h430"
+        stroke="#35a7cf"
+        stroke-width="3"
+        opacity="0.25"
+      />
+    </svg>
+
+    <h2 class="relative font-display text-3xl font-bold text-benvit sm:text-4xl">{title}</h2>
+    <p class="relative mx-auto mt-4 max-w-xl leading-relaxed text-benvit/80">{text}</p>
+    <div class="relative mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a
+        href="/kontakt/"
+        class="rounded-full bg-vattenbla px-7 py-3.5 font-semibold text-kol shadow-mjuk transition-colors hover:bg-benvit"
+      >
+        Få en kostnadsfri offert
+      </a>
+      <a
+        href={`tel:${SITE.phoneHref}`}
+        class="inline-flex items-center gap-2 rounded-full border border-benvit/30 px-7 py-3.5 font-semibold text-benvit transition-colors hover:border-vattenbla hover:text-vattenbla"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        Ring {SITE.phone}
+      </a>
+    </div>
+  </div>
+</section>

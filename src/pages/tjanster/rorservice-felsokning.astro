@@ -1,0 +1,80 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SITE } from '../../lib/site';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Vad gör jag vid en akut vattenläcka?',
+    a: `Stäng huvudkranen först — den sitter oftast där vattenledningen kommer in i huset eller lägenheten. Ring oss sedan direkt på ${SITE.phone}. Flytta undan saker som kan ta skada och torka upp det du kan. [ÄNDRA: om jour erbjuds]`,
+  },
+  {
+    q: 'Hur vet jag om jag har en dold läcka?',
+    a: 'Ett enkelt test: stäng alla kranar och titta på vattenmätaren. Snurrar den ändå läcker det någonstans. Andra tecken är fuktfläckar, bubblande färg, missfärgade golv, dålig lukt eller en vattenräkning som plötsligt stigit utan förklaring.',
+  },
+  {
+    q: 'Hjälper ni till med försäkringsärendet?',
+    a: 'Ja. Vi dokumenterar skadan och arbetet, och du får intyg på det vi gjort — precis det underlag försäkringsbolaget brukar be om. Vi kan också prata direkt med bolagets skadereglerare om du vill.',
+  },
+  {
+    q: 'Kan ni ta löpande rörservice åt vår förening eller fastighet?',
+    a: 'Gärna. Många bostadsrättsföreningar och fastighetsägare anlitar oss löpande för allt från droppande kranar till årlig genomgång av utsatta installationer. [ÄNDRA: om serviceavtal erbjuds och hur de ser ut]',
+  },
+];
+---
+
+<ServicePage
+  title={`Rörservice & felsökning i ${SITE.city} | ${SITE.name}`}
+  description={`Misstänker du en vattenläcka eller har rör som bråkar? Vi felsöker, lagar och förebygger vattenskador i ${SITE.city}. Erfarna rörmokare med garanti – ring direkt.`}
+  name="Rörservice, felsökning & vattenläckor"
+  intro={`Droppande rör, fuktfläck i taket eller en vattenmätare som snurrar fast allt är avstängt? Vi felsöker och lagar innan den lilla läckan blir en stor vattenskada — i hela ${SITE.city}.`}
+  slug="rorservice-felsokning"
+  benefits={[
+    'Metodisk felsökning som hittar läckan, inte gissar',
+    'Lagning direkt på plats när det är möjligt',
+    'Dokumentation och intyg för försäkringsbolaget',
+    'Förebyggande genomgång av utsatta installationer',
+    'Erfarna montörer som sett det mesta [ÄNDRA: X års erfarenhet]',
+  ]}
+  benefitsTitle="Så jobbar vi med läckor"
+  {faqs}
+  related={['stopp-i-avloppet', 'vvs-installationer']}
+>
+  <h2>Små signaler, stora pengar</h2>
+  <p>
+    En <strong>vattenläcka</strong> börjar sällan med en översvämning. Den börjar
+    med en svag fuktfläck i taket, en garderob som luktar källare eller ett
+    droppande som bara hörs på natten. Vattenskador hör till de dyraste skadorna
+    ett hem kan råka ut för — men den som agerar på de tidiga signalerna kommer
+    oftast undan med en enkel lagning i stället för ett uppbrutet golv.
+  </p>
+
+  <h2>Felsökning som hittar orsaken</h2>
+  <p>
+    Vi jobbar metodiskt: lyssnar på dina observationer, kontrollerar mätare,
+    kopplingar, vattenlås och utsatta rördragningar tills vi vet var problemet
+    sitter. Ibland är svaret en trasig packning för femtio kronor. Ibland en
+    koppling bakom diskmaskinen som stått och smygläckt. Du får alltid ett ärligt
+    besked om vad vi hittat och vad det kostar att åtgärda — innan vi åtgärdar det.
+  </p>
+
+  <h2>Service som förebygger nästa fel</h2>
+  <p>
+    Rörservice handlar lika mycket om det som inte händer. Vi byter packningar och
+    slitna kopplingar, ser över avstängningsventiler som kärvat fast, kontrollerar
+    säkerhetsventilen på varmvattenberedaren och ger dig en ärlig bild av vilka
+    delar av husets VVS som börjar bli till åren. För bostadsrättsföreningar och
+    fastighetsägare gör vi gärna det här löpande — det är billigare att byta en
+    ventil i förväg än att sanera en lägenhet i efterhand.
+  </p>
+
+  <h2>Om skadan redan är skedd</h2>
+  <p>
+    Har läckan redan hunnit ställa till det? Vi lagar det som läcker, dokumenterar
+    arbetet och ger dig intyg som underlag till försäkringsbolaget. Behöver något
+    bytas ut helt tar vi det
+    via <a href="/tjanster/vvs-installationer/">VVS-installationer och byten</a> —
+    och handlar det om avlopp som beter sig konstigt hittar du oss
+    under <a href="/tjanster/stopp-i-avloppet/">stopp i avloppet</a>. <a href="/kontakt/">Kontakta oss</a> eller ring direkt om det brådskar.
+  </p>
+</ServicePage>

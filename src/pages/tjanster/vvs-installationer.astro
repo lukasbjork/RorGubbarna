@@ -1,0 +1,85 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SITE } from '../../lib/site';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Kan ni installera en blandare jag har köpt själv?',
+    a: 'Absolut. Ta gärna en bild på blandaren och anslutningarna innan vi kommer, så ser vi direkt om något extra behövs. Är kvaliteten tveksam säger vi det ärligt — en billig blandare kan bli dyr när den börjar läcka.',
+  },
+  {
+    q: 'Hur lång tid tar det att byta en varmvattenberedare?',
+    a: 'Ett vanligt byte i villa tar oftast en arbetsdag, inklusive bortkoppling av den gamla och driftsättning av den nya. Krångliga utrymmen kan ta längre tid — det ser vi i offerten. [ÄNDRA: justera efter er erfarenhet]',
+  },
+  {
+    q: 'Ingår bortforsling av den gamla produkten?',
+    a: 'Vi tar med oss den gamla blandaren, toaletten eller beredaren och lämnar den till återvinning om du vill. [ÄNDRA: om bortforsling ingår eller kostar extra]',
+  },
+  {
+    q: 'Gäller ROT-avdraget på installationer?',
+    a: 'Oftast ja — som privatkund kan du använda ROT-avdrag på arbetskostnaden när vi installerar i din bostad. Materialet omfattas inte. Aktuella regler och maxbelopp finns hos Skatteverket, och vi sköter administrationen.',
+  },
+];
+---
+
+<ServicePage
+  title={`VVS-installationer & byten i ${SITE.city} | ${SITE.name}`}
+  description={`Byta blandare, installera varmvattenberedare, ny toalett eller diskmaskin? Rörmokare i ${SITE.city} som installerar fackmässigt – med intyg och ROT-avdrag.`}
+  name="VVS-installationer & byten"
+  intro={`Nytt som ska in eller gammalt som ska ut — vi installerar och byter allt från blandare till varmvattenberedare i ${SITE.city}. Fackmässigt utfört, med intyg du kan visa försäkringsbolaget.`}
+  slug="vvs-installationer"
+  benefits={[
+    'Tydligt pris i kostnadsfri offert — inga dolda tillägg',
+    'Utfört enligt branschreglerna Säker Vatten [ÄNDRA: verifiera auktorisation]',
+    'Intyg på arbetet — viktigt för hemförsäkringen',
+    'ROT-avdrag på arbetskostnaden för privatkunder',
+    'Vi tar hand om den gamla produkten [ÄNDRA: om bortforsling ingår]',
+  ]}
+  {faqs}
+  related={['badrumsrenovering-vvs', 'rorservice-felsokning']}
+>
+  <h2>Installationer vi gör varje vecka</h2>
+  <p>
+    En droppande blandare som fått nog, en toalett som spolar på eget initiativ
+    eller en varmvattenberedare som bara orkar med halva familjens duschande —
+    det här är vår vardag. Vi <strong>byter blandare</strong> i kök och
+    badrum, <strong>installerar varmvattenberedare</strong>, monterar nya WC-stolar och
+    ansluter diskmaskiner och tvättmaskiner så att det blir tätt, säkert och
+    snyggt.
+  </p>
+  <p>
+    Vi hjälper också till när du köpt nytt och bara vill ha det på plats: duschset,
+    tvättställ, köksblandare med diskmaskinsavstängning eller en vattenutkastare
+    till trädgården. Litet eller stort spelar ingen roll — det viktiga är att det
+    blir rätt gjort.
+  </p>
+
+  <h2>Varför anlita en rörmokare i stället för att skruva själv?</h2>
+  <p>
+    För att vatten är förlåtande tills det inte är det. En anslutning som ser tät
+    ut kan smygläcka i månader innan skadan syns — och då pratar vi ofta
+    sexsiffriga belopp och en försäkring som ställer frågor om vem som gjorde
+    jobbet. När vi installerar sker det fackmässigt enligt branschreglerna, och du
+    får <strong>intyg på utfört arbete</strong> som du kan visa för
+    försäkringsbolaget. Det är billig trygghet.
+  </p>
+
+  <h2>För bostadsrättsföreningar och företag</h2>
+  <p>
+    Vi hjälper bostadsrättsföreningar med allt från blandarbyten i enskilda
+    lägenheter till gemensamma installationer i tvättstugor och undercentraler.
+    För företag gör vi installationer i personalkök, kundtoaletter och
+    verksamhetslokaler — gärna på tider som inte stör verksamheten. Behöver ni en
+    rörmokare som kan komma tillbaka nästa gång också? Det är precis så vi vill
+    jobba: <a href="/om-oss/">lär känna oss här</a>.
+  </p>
+
+  <h2>Så bokar du</h2>
+  <p>
+    <a href="/kontakt/">Beskriv jobbet i formuläret</a> eller ring oss direkt.
+    Du får en kostnadsfri offert med tydligt pris — och en tid som håller. Är det
+    något som läcker just nu? Läs mer
+    om <a href="/tjanster/rorservice-felsokning/">rörservice och felsökning</a>.
+  </p>
+</ServicePage>

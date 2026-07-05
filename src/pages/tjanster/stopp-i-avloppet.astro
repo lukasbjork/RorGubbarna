@@ -1,0 +1,80 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import { SITE } from '../../lib/site';
+import type { FaqItem } from '../../lib/schema';
+
+const faqs: FaqItem[] = [
+  {
+    q: 'Kan jag prova något själv innan jag ringer?',
+    a: 'Ja — rensa vattenlåset under diskbänken eller tvättstället (ställ en hink under!) och prova en vaskrensare. Men var försiktig med frätande propplösare: de löser sällan riktiga stopp, skadar äldre rör och gör jobbet farligare för den som sedan öppnar ledningen.',
+  },
+  {
+    q: 'Hur snabbt kan ni komma vid akuta stopp?',
+    a: `Vid akuta stopp — till exempel när avloppet stiger upp i golvbrunnen — gör vi allt för att komma samma dag. Ring oss direkt på ${SITE.phone} så gör vi en plan. [ÄNDRA: om jour erbjuds och inställelsetider]`,
+  },
+  {
+    q: 'Vad orsakar oftast stopp i avloppet?',
+    a: 'I köket: fett som stelnat i ledningen. I badrummet: hår och tvålrester. I WC:n: saker som aldrig skulle spolats ner. Och ibland är orsaken äldre ledningar med rötter, rost eller svackor — då hittar vi det och föreslår rätt åtgärd.',
+  },
+  {
+    q: 'Hjälper ni bostadsrättsföreningar med återkommande stopp?',
+    a: 'Ja. Återkommande stopp i samma stam är ett symptom, inte en otur. Vi hjälper föreningar att hitta grundorsaken och ta fram en plan — från rensning och spolning till råd om stammarnas skick. [ÄNDRA: om stamspolning erbjuds i egen regi eller via partner]',
+  },
+];
+---
+
+<ServicePage
+  title={`Stopp i avloppet? Avloppsrensning i ${SITE.city} | ${SITE.name}`}
+  description={`Stopp i avloppet i kök, badrum eller golvbrunn? Vi rensar, hittar orsaken och ser till att stoppet inte kommer tillbaka. Snabb hjälp av rörmokare i ${SITE.city}.`}
+  name="Stopp i avloppet & avloppsrensning"
+  intro={`Kluckande avlopp, vatten som stiger i diskhon eller dålig lukt från golvbrunnen? Vi rensar avlopp i hela ${SITE.city} — och nöjer oss inte förrän vi vet varför det blev stopp.`}
+  slug="stopp-i-avloppet"
+  benefits={[
+    'Vi hittar orsaken — inte bara symptomet',
+    'Rätt utrustning för både vattenlås och längre ledningar',
+    'Konkreta råd så att stoppet inte kommer tillbaka',
+    'Snabb hjälp när det är akut [ÄNDRA: om jour erbjuds]',
+    'Tydligt pris innan vi börjar',
+  ]}
+  benefitsTitle="Därför ringer man oss vid stopp"
+  {faqs}
+  related={['rorservice-felsokning', 'badrumsrenovering-vvs']}
+>
+  <h2>Känner du igen tecknen?</h2>
+  <p>
+    Ett avlopp säger till innan det ger upp. Vattnet rinner undan långsammare för
+    varje vecka, det kluckar i rören när tvättmaskinen tömmer, och en dag står
+    diskvattnet stilla och tittar på dig. Väntar du för länge
+    kan <strong>stopp i avloppet</strong> sluta med översvämning — och det är alltid
+    dyrare än att rensa i tid.
+  </p>
+
+  <h2>Så rensar vi ditt avlopp</h2>
+  <p>
+    Vi börjar där stoppet märks och jobbar oss metodiskt bakåt: vattenlås, ledning
+    och vidare ut mot stammen tills flödet är fritt. Till vår hjälp har vi
+    professionell rensutrustning som klarar det varken vaskrensaren eller
+    kemikalierna rår på. Och viktigast av allt — vi tar reda
+    på <em>varför</em> det blev stopp. Fett i köksledningen, hår i duschen eller en gammal ledning
+    med svackor kräver helt olika lösningar, och du får ärliga råd om vad som
+    faktiskt behövs.
+  </p>
+
+  <h2>Avloppsrensning för villa, brf och företag</h2>
+  <p>
+    Villaägare ringer oss oftast om kök och golvbrunnar. Bostadsrättsföreningar
+    om återkommande stopp i stammarna — där hjälper vi styrelsen att se mönstret
+    och åtgärda grundorsaken i stället för att betala för samma utryckning två
+    gånger om året. Restauranger och kontor får hjälp snabbt och diskret, gärna
+    utanför öppettid.
+  </p>
+
+  <h2>Efteråt: rör som sköter sig själva</h2>
+  <p>
+    När stoppet är borta får du våra bästa råd för att slippa oss ett tag — hur
+    du hanterar stekfett, vad golvbrunnen behöver och vilka vanor som håller
+    ledningarna rena. Misstänker du att problemet sitter djupare, till exempel en
+    läcka eller skadad ledning? Då kikar vi på det
+    med <a href="/tjanster/rorservice-felsokning/">rörservice och felsökning</a>. <a href="/kontakt/">Hör av dig</a> så tar vi det från början.
+  </p>
+</ServicePage>

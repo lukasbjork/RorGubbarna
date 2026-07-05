@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../lib/site';
+---
+
+<BaseLayout
+  title={`Sidan finns inte | ${SITE.name}`}
+  description={`Sidan du letade efter finns inte längre – men rören läcker inte, vi lovar. Hitta tillbaka till ${SITE.name}s startsida, tjänster eller kontakt.`}
+  noindex
+>
+  <section class="mx-auto flex max-w-content flex-col items-center px-5 py-24 text-center sm:px-8">
+    {/* Trasig rörledning där sidan läckte ut */}
+    <svg
+      width="280"
+      height="120"
+      viewBox="0 0 280 120"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path d="M0 40h96" stroke="#39454e" stroke-width="12" />
+      <path d="M128 40h152" stroke="#39454e" stroke-width="12" />
+      <path d="M0 40h88" stroke="#35a7cf" stroke-width="4" />
+      <path d="M92 28v24M100 26l8 6M104 46l8-6" stroke="#39454e" stroke-width="4" stroke-linecap="round" />
+      <path d="M84 30v20M136 30v20" stroke="#b06a3b" stroke-width="4" stroke-linecap="round" />
+      <path d="M112 62c0 5-5 10.5-5 10.5S102 67 102 62a5 5 0 0 1 10 0z" fill="#35a7cf" />
+      <path d="M124 84c0 3.6-3.6 7.5-3.6 7.5S116.8 87.6 116.8 84a3.6 3.6 0 0 1 7.2 0z" fill="#35a7cf" opacity="0.7" />
+    </svg>
+
+    <p class="mt-8 font-display text-6xl font-bold text-djupvatten">404</p>
+    <h1 class="mt-4 font-display text-3xl font-bold text-antracit sm:text-4xl">
+      Här läckte det visst ut en sida
+    </h1>
+    <p class="mt-4 max-w-md leading-relaxed text-skiffer">
+      Sidan du letade efter har runnit iväg — eller så blev adressen fel.
+      Ingen fara: till skillnad från riktiga läckor är den här helt gratis att åtgärda.
+    </p>
+    <div class="mt-9 flex flex-col gap-4 sm:flex-row">
+      <a
+        href="/"
+        class="rounded-full bg-djupvatten px-7 py-3.5 font-semibold text-white shadow-mjuk transition-colors hover:bg-djupvatten-mork"
+      >
+        Till startsidan
+      </a>
+      <a
+        href="/tjanster/"
+        class="rounded-full border border-djupvatten/30 px-7 py-3.5 font-semibold text-djupvatten transition-colors hover:border-djupvatten"
+      >
+        Se våra tjänster
+      </a>
+      <a
+        href="/kontakt/"
+        class="rounded-full border border-djupvatten/30 px-7 py-3.5 font-semibold text-djupvatten transition-colors hover:border-djupvatten"
+      >
+        Kontakta oss
+      </a>
+    </div>
+  </section>
+</BaseLayout>
